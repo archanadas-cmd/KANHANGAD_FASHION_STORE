@@ -1,0 +1,294 @@
+[
+    {
+        "id": "esq-tshirts",
+        "name": "T-Shirts",
+        "storeId": "esq-mens-store",
+        "category": "Men's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/product-1.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "esq-casual-shirts",
+        "name": "Casual Shirts",
+        "storeId": "esq-mens-store",
+        "category": "Men's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/product-2.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "esq-jeans",
+        "name": "Jeans",
+        "storeId": "esq-mens-store",
+        "category": "Men's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/product-3.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "esq-hoodies",
+        "name": "Hoodies",
+        "storeId": "esq-mens-store",
+        "category": "Men's Fashion",
+        "occasion": "Casual · College · Party",
+        "image": "/images/product-4.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "esq-formal-shirts",
+        "name": "Formal Shirts",
+        "storeId": "esq-mens-store",
+        "category": "Men's Fashion",
+        "occasion": "Formal · Party",
+        "image": "/images/product-5.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "esq-trousers",
+        "name": "Trousers",
+        "storeId": "esq-mens-store",
+        "category": "Men's Fashion",
+        "occasion": "Formal · Casual",
+        "image": "/images/product-6.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "effendi-blazers",
+        "name": "Blazers",
+        "storeId": "effendi",
+        "category": "Men's Fashion",
+        "occasion": "Formal · Party",
+        "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "effendi-formal-shirts",
+        "name": "Premium Formal Shirts",
+        "storeId": "effendi",
+        "category": "Men's Fashion",
+        "occasion": "Formal · Party",
+        "image": "/images/product-1.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "effendi-dress-pants",
+        "name": "Dress Pants",
+        "storeId": "effendi",
+        "category": "Men's Fashion",
+        "occasion": "Formal · Party",
+        "image": "/images/product-2.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "espanche-polo-shirts",
+        "name": "Polo Shirts",
+        "storeId": "espanche",
+        "category": "Men's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/product-3.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "espanche-chinos",
+        "name": "Chinos",
+        "storeId": "espanche",
+        "category": "Men's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/product-4.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "espanche-tshirts",
+        "name": "Graphic Tees",
+        "storeId": "espanche",
+        "category": "Men's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/product-5.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "trends-casual-wear",
+        "name": "Casual Wear",
+        "storeId": "trends",
+        "category": "Men's Fashion",
+        "occasion": "Everyday · Casual",
+        "image": "/images/product-6.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "trends-family-fashion",
+        "name": "Family Fashion",
+        "storeId": "trends",
+        "category": "Men's Fashion",
+        "occasion": "Everyday",
+        "image": "/images/product-1.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-sarees",
+        "name": "Saree",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Traditional · Wedding · Festival",
+        "image": "/images/saree-pink.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-churidars",
+        "name": "Churidars",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Traditional",
+        "image": "/images/churi1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-kurtis",
+        "name": "Kurtis",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/kurtis2.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-anarkali",
+        "name": "Anarkali Suits",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Party · Wedding",
+        "image": "/images/anarkali1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-gowns",
+        "name": "Gowns",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Party · Evening",
+        "image": "/images/gown2.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobika-bridal-sarees",
+        "name": "Saree",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Bridal",
+        "image": "/images/shobika.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobika-lehengas",
+        "name": "Lehengas",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Festival",
+        "image": "/images/lehenga1.jpeg",
+        "available": true,
+        "featured": true
+    },
+
+    {
+        "id": "trends-tshirts",
+        "name": "T-Shirts",
+        "storeId": "trends",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/image_2.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "trends-tops",
+        "name": "Tops",
+        "storeId": "trends",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Party",
+        "image": "/images/top1.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "trends-dresses",
+        "name": "Dresses",
+        "storeId": "trends",
+        "category": "Women's Fashion",
+        "occasion": "Party · Casual",
+        "image": "/images/image_4.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "trends-jeans",
+        "name": "Denim Jeans",
+        "storeId": "trends",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/image_5.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "trends-kurtis",
+        "name": "Kurtis",
+        "storeId": "trends",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Traditional",
+        "image": "/images/image_6.jpg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobika-cocktail-dresses",
+        "name": "Dresses",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Party · Evening",
+        "image": "/images/image_3.jpg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobika-evening-gowns",
+        "name": "Gowns",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Party · Formal",
+        "image": "/images/gown2.jpeg",
+        "available": true,
+        "featured": true
+    },
+    
+    {
+        "id": "mubarak-lehengas",
+        "name": "Festival Lehengas",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Festival · Wedding",
+        "image": "/images/lehenga1.jpeg",
+        "available": true,
+        "featured": true
+    }
+]

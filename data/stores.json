@@ -1,0 +1,80 @@
+[
+    {
+        "id": "esq-mens-store",
+        "name": "ESQ Mens Store",
+        "category": "Men's Fashion",
+        "subcategory": "Premium · Casual · Streetwear",
+        "description": "ESQ Mens Store is Kanhangad's destination for modern menswear that blends casual comfort with street-style edge. We focus on quality fabrics, perfect fits, and contemporary designs that work for everyday wear.",
+        "tagline": "Modern menswear curated for everyday style.",
+        "location": "Main Road, Kanhangad",
+        "whatsapp": "+918848515103",
+        "image": "/images/esq.jpeg",
+        "active": true,
+        "featured": true
+    },
+    {
+        "id": "effendi",
+        "name": "EFFENDI",
+        "category": "Men's Fashion",
+        "subcategory": "Premium · Formal · Elegant",
+        "description": "EFFENDI brings you elegant formal and casual wear for discerning gentlemen. Our collection features premium fabrics, impeccable tailoring, and timeless designs that make a statement.",
+        "tagline": "Elegance redefined for the modern gentleman.",
+        "location": "Kanhangad",
+        "whatsapp": "+919876543212",
+        "image": "/images/effendi.jpeg",
+        "active": true,
+        "featured": true
+    },
+    {
+        "id": "espanche",
+        "name": "ESPANCHE",
+        "category": "Men's Fashion",
+        "subcategory": "Contemporary · Casual · Modern",
+        "description": "ESPANCHE offers a stylish menswear collection with contemporary designs. From casual tees to smart casuals, we bring you fashion that fits your lifestyle with comfort and style.",
+        "tagline": "Contemporary fashion for the modern man.",
+        "location": "Kanhangad",
+        "whatsapp": "+919876543211",
+        "image": "/images/espanshe.jpeg",
+        "active": true,
+        "featured": true
+    },
+    {
+        "id": "trends",
+        "name": "TRENDS",
+        "category": "Unisex",
+        "subcategory": "Everyday · Affordable · Family",
+        "description": "TRENDS is your go-to destination for affordable fashion for the whole family. With the latest trends in men's and women's wear, we make fashion accessible without compromising on style.",
+        "tagline": "Fashion for everyone, every day.",
+        "location": "Kanhangad",
+        "whatsapp": "+919876543214",
+        "image": "/images/trends.jpeg",
+        "active": true,
+        "featured": true
+    },
+    {
+        "id": "shobika-weddings",
+        "name": "Shobika weddings",
+        "category": "Wedding & Ethnic",
+        "subcategory": "Premium · Bridal · Groom",
+        "description": "Shobika weddings is your premier destination for traditional and contemporary wedding fashion. We offer an exquisite collection of bridal wear, groom wear, and ethnic outfits for all your special occasions.",
+        "tagline": "Elegant wedding fashion for your special day.",
+        "location": "Kasaragod",
+        "whatsapp": "+910000000000",
+        "image": "/images/shobika.jpeg",
+        "active": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-shop",
+        "name": "Mubarak Shop",
+        "category": "Unisex",
+        "subcategory": "Women's Fashion · Kids Fashion · Family",
+        "description": "Mubarak Shop is your one-stop destination for women's fashion and kids clothing. We offer a wide range of stylish dresses, traditional wear, and adorable kids fashion for all occasions.",
+        "tagline": "Fashion for women and kids.",
+        "location": "Main Market, Kanhangad",
+        "whatsapp": "+919876543210",
+        "image": "/images/mubarak.jpeg",
+        "active": true,
+        "featured": true
+    }
+]
