@@ -36,15 +36,26 @@ export default function StoreDetailPage() {
         );
     }
 
-    // Get products for this store
-    const products = productsData
-        .filter(product => product.storeId === storeId)
-        .map(product => ({
-            id: product.id,
-            name: product.name,
-            image: product.image,
-            available: product.available,
-        }));
+    // Get products for this store, grouped by name
+    const allProducts = productsData.filter(product => product.storeId === storeId);
+
+    // Group by product name → one card per category
+    const categoryMap = new Map<string, { id: string; name: string; image: string; available: boolean; count: number }>();
+    allProducts.forEach(product => {
+        const key = product.name;
+        if (!categoryMap.has(key)) {
+            categoryMap.set(key, {
+                id: product.id,
+                name: product.name,
+                image: product.image,
+                available: product.available,
+                count: 1,
+            });
+        } else {
+            categoryMap.get(key)!.count += 1;
+        }
+    });
+    const products = Array.from(categoryMap.values());
 
     // How to shop steps
     const shopSteps = [
@@ -144,10 +155,10 @@ export default function StoreDetailPage() {
                         <FadeIn>
                             <div className="text-center mb-16">
                                 <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900 mb-4">
-                                    Available Styles
+                                    Shop by Category
                                 </h2>
                                 <p className="text-gray-600 max-w-xl mx-auto">
-                                    Browse our curated collection. Reserve your favorites and try them at the store.
+                                    Browse our curated collection. Click a category to see all available styles, filter by occasion, and add to cart.
                                 </p>
                             </div>
                         </FadeIn>
@@ -167,12 +178,16 @@ export default function StoreDetailPage() {
                                                 fill
                                                 className="object-cover transform group-hover:scale-105 transition-transform duration-700"
                                             />
+                                            {/* Item count badge */}
+                                            <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-gray-900 text-xs font-semibold px-2 py-1 rounded-full shadow-sm">
+                                                {product.count} {product.count === 1 ? "style" : "styles"}
+                                            </div>
                                             {/* Overlay on hover */}
                                             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
                                             {/* Browse button on hover */}
                                             <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                                                <div className="block w-full text-center bg-white text-gray-900 py-3 text-sm font-medium hover:bg-gray-100 transition-colors">
-                                                    Browse Collection
+                                                <div className="block w-full text-center bg-white text-gray-900 py-3 text-sm font-medium rounded-lg hover:bg-gray-100 transition-colors">
+                                                    Browse {product.name}
                                                 </div>
                                             </div>
                                         </div>
@@ -181,7 +196,7 @@ export default function StoreDetailPage() {
                                             {product.name}
                                         </h3>
                                         <p className="text-sm text-gray-500">
-                                            Available in store
+                                            {product.count} {product.count === 1 ? "style" : "styles"} available
                                         </p>
                                     </Link>
                                 </FadeIn>

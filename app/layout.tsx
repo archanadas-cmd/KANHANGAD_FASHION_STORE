@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 
 import FashionChatWidget from "./components/FashionChatWidget";
 import ScrollToTop from "./components/ScrollToTop";
+import { CartProvider } from "./components/CartContext";
 
 export default function RootLayout({
   children,
@@ -27,7 +28,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
+        <CartProvider>
+          {children}
+        </CartProvider>
         <FashionChatWidget />
         <ScrollToTop />
       </body>

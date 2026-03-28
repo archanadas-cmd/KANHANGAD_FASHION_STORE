@@ -140,83 +140,12 @@
         "featured": true
     },
     {
-        "id": "mubarak-sarees",
-        "name": "Saree",
-        "storeId": "mubarak-shop",
-        "category": "Women's Fashion",
-        "occasion": "Traditional · Wedding · Festival",
-        "image": "/images/saree-pink.jpeg",
-        "available": true,
-        "featured": true
-    },
-    {
-        "id": "mubarak-churidars",
-        "name": "Churidars",
-        "storeId": "mubarak-shop",
-        "category": "Women's Fashion",
-        "occasion": "Casual · Traditional",
-        "image": "/images/churi1.jpeg",
-        "available": true,
-        "featured": true
-    },
-    {
-        "id": "mubarak-kurtis",
-        "name": "Kurtis",
-        "storeId": "mubarak-shop",
-        "category": "Women's Fashion",
-        "occasion": "Casual · Everyday",
-        "image": "/images/kurtis2.jpeg",
-        "available": true,
-        "featured": false
-    },
-    {
-        "id": "mubarak-anarkali",
-        "name": "Anarkali Suits",
-        "storeId": "mubarak-shop",
-        "category": "Women's Fashion",
-        "occasion": "Party · Wedding",
-        "image": "/images/anarkali1.jpeg",
-        "available": true,
-        "featured": true
-    },
-    {
-        "id": "mubarak-gowns",
-        "name": "Gowns",
-        "storeId": "mubarak-shop",
-        "category": "Women's Fashion",
-        "occasion": "Party · Evening",
-        "image": "/images/gown2.jpeg",
-        "available": true,
-        "featured": true
-    },
-    {
-        "id": "shobika-bridal-sarees",
-        "name": "Saree",
-        "storeId": "shobika-weddings",
-        "category": "Women's Fashion",
-        "occasion": "Wedding · Bridal",
-        "image": "/images/shobika.jpeg",
-        "available": true,
-        "featured": true
-    },
-    {
-        "id": "shobika-lehengas",
-        "name": "Lehengas",
-        "storeId": "shobika-weddings",
-        "category": "Women's Fashion",
-        "occasion": "Wedding · Festival",
-        "image": "/images/lehenga1.jpeg",
-        "available": true,
-        "featured": true
-    },
-
-    {
         "id": "trends-tshirts",
         "name": "T-Shirts",
         "storeId": "trends",
         "category": "Women's Fashion",
         "occasion": "Casual · Everyday",
-        "image": "/images/image_2.jpg",
+        "image": "/images/clothes_tops_t2.jpeg",
         "available": true,
         "featured": true
     },
@@ -236,7 +165,7 @@
         "storeId": "trends",
         "category": "Women's Fashion",
         "occasion": "Party · Casual",
-        "image": "/images/image_4.jpg",
+        "image": "/images/gown2.jpeg",
         "available": true,
         "featured": true
     },
@@ -246,7 +175,7 @@
         "storeId": "trends",
         "category": "Women's Fashion",
         "occasion": "Casual · Everyday",
-        "image": "/images/image_5.jpg",
+        "image": "/images/clothes_jeans_j1.jpeg",
         "available": true,
         "featured": false
     },
@@ -256,31 +185,211 @@
         "storeId": "trends",
         "category": "Women's Fashion",
         "occasion": "Casual · Traditional",
-        "image": "/images/image_6.jpg",
+        "image": "/images/kurtis2.jpeg",
+        "available": true,
+        "featured": true
+    },
+
+    {
+        "id": "mubarak-saree-1",
+        "name": "Saree",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Traditional · Wedding · Festival",
+        "image": "/images/clothes_sarees_s1.jpeg",
         "available": true,
         "featured": true
     },
     {
-        "id": "shobika-cocktail-dresses",
-        "name": "Dresses",
-        "storeId": "shobika-weddings",
+        "id": "mubarak-saree-2",
+        "name": "Saree",
+        "storeId": "mubarak-shop",
         "category": "Women's Fashion",
-        "occasion": "Party · Evening",
-        "image": "/images/image_3.jpg",
+        "occasion": "Traditional · Wedding · Festival",
+        "image": "/images/clothes_sarees_s2.jpeg",
         "available": true,
         "featured": false
     },
     {
-        "id": "shobika-evening-gowns",
-        "name": "Gowns",
-        "storeId": "shobika-weddings",
+        "id": "mubarak-saree-3",
+        "name": "Saree",
+        "storeId": "mubarak-shop",
         "category": "Women's Fashion",
-        "occasion": "Party · Formal",
-        "image": "/images/gown2.jpeg",
+        "occasion": "Traditional · Everyday",
+        "image": "/images/clothes_sarees_s3.jpeg",
         "available": true,
         "featured": true
     },
-    
+    {
+        "id": "mubarak-saree-4",
+        "name": "Saree",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Festival",
+        "image": "/images/clothes_sarees_s4.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-saree-5",
+        "name": "Saree",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Traditional · Party",
+        "image": "/images/clothes_sarees_s5.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-anarkali-1",
+        "name": "Anarkali Suits",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Party · Wedding",
+        "image": "/images/clothes_anarkali_a1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-anarkali-2",
+        "name": "Anarkali Suits",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Party · Wedding",
+        "image": "/images/clothes_anarkali_a2.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-anarkali-3",
+        "name": "Anarkali Suits",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Festival",
+        "image": "/images/clothes_anarkali_a3.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-anarkali-4",
+        "name": "Anarkali Suits",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Party · Festive",
+        "image": "/images/clothes_anarkali_a4.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-anarkali-5",
+        "name": "Anarkali Suits",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Party",
+        "image": "/images/clothes_anarkali_a5.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-tops-1",
+        "name": "Tops",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_tops_t1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-tops-2",
+        "name": "Tops",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/clothes_tops_t2.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-tops-3",
+        "name": "Tops",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Party · Casual",
+        "image": "/images/clothes_tops_t3.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-tops-4",
+        "name": "Tops",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_tops_t4.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-jeans-1",
+        "name": "Jeans",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_jeans_j1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-jeans-2",
+        "name": "Jeans",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/clothes_jeans_j2.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-jeans-3",
+        "name": "Jeans",
+        "storeId": "mubarak-shop",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_jeans_j3.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-shirt-1",
+        "name": "Shirts",
+        "storeId": "mubarak-shop",
+        "category": "Men's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_shirt_s1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "mubarak-shirt-2",
+        "name": "Shirts",
+        "storeId": "mubarak-shop",
+        "category": "Men's Fashion",
+        "occasion": "Casual · Formal",
+        "image": "/images/clothes_shirt_s2.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "mubarak-shirt-3",
+        "name": "Shirts",
+        "storeId": "mubarak-shop",
+        "category": "Men's Fashion",
+        "occasion": "Casual · Party",
+        "image": "/images/clothes_shirt_s3.jpeg",
+        "available": true,
+        "featured": true
+    },
     {
         "id": "mubarak-lehengas",
         "name": "Festival Lehengas",
@@ -288,6 +397,227 @@
         "category": "Women's Fashion",
         "occasion": "Festival · Wedding",
         "image": "/images/lehenga1.jpeg",
+        "available": true,
+        "featured": true
+    },
+
+    {
+        "id": "shobhika-saree-1",
+        "name": "Saree",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Bridal",
+        "image": "/images/clothes_sarees_s6.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-saree-2",
+        "name": "Saree",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Festival",
+        "image": "/images/clothes_sarees_s7.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-saree-3",
+        "name": "Saree",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Bridal · Traditional",
+        "image": "/images/clothes_sarees_s8.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-saree-4",
+        "name": "Saree",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Party",
+        "image": "/images/clothes_sarees_s9.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-saree-5",
+        "name": "Saree",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Festival · Traditional",
+        "image": "/images/clothes_sarees_s10.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-anarkali-1",
+        "name": "Anarkali Suits",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Party",
+        "image": "/images/clothes_anarkali_a6.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-anarkali-2",
+        "name": "Anarkali Suits",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Bridal · Party",
+        "image": "/images/clothes_anarkali_a7.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-anarkali-3",
+        "name": "Anarkali Suits",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Festive",
+        "image": "/images/clothes_anarkali_a8.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-anarkali-4",
+        "name": "Anarkali Suits",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Party · Festival",
+        "image": "/images/clothes_anarkali_a9.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-anarkali-5",
+        "name": "Anarkali Suits",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Bridal · Wedding",
+        "image": "/images/clothes_anarkali_a10.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-tops-1",
+        "name": "Tops",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Party · Casual",
+        "image": "/images/clothes_tops_t5.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-tops-2",
+        "name": "Tops",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Party",
+        "image": "/images/clothes_tops_t6.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-tops-3",
+        "name": "Tops",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Evening · Party",
+        "image": "/images/clothes_tops_t7.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-tops-4",
+        "name": "Tops",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Party · Festival",
+        "image": "/images/clothes_tops_t8.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-tops-5",
+        "name": "Tops",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Evening",
+        "image": "/images/clothes_tops_t9.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-jeans-1",
+        "name": "Jeans",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_jeans_j4.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-jeans-2",
+        "name": "Jeans",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · College",
+        "image": "/images/clothes_jeans_j5.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-jeans-3",
+        "name": "Jeans",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Party",
+        "image": "/images/clothes_jeans_j6.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-shirt-1",
+        "name": "Shirts",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Everyday",
+        "image": "/images/clothes_shirt_s4.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-shirt-2",
+        "name": "Shirts",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Casual · Party",
+        "image": "/images/clothes_shirt_s5.jpeg",
+        "available": true,
+        "featured": false
+    },
+    {
+        "id": "shobhika-lehengas",
+        "name": "Lehengas",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Wedding · Festival",
+        "image": "/images/lehenga1.jpeg",
+        "available": true,
+        "featured": true
+    },
+    {
+        "id": "shobhika-gowns",
+        "name": "Gowns",
+        "storeId": "shobika-weddings",
+        "category": "Women's Fashion",
+        "occasion": "Party · Formal",
+        "image": "/images/gown2.jpeg",
         "available": true,
         "featured": true
     }
