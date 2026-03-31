@@ -14,13 +14,20 @@ const nameToSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 
 export default function DashboardPage() {
     const router = useRouter();
-    const { cartItems, isLoggedIn, loading, user, cartCount, removeFromCart } = useCart();
+    const { cartItems, isLoggedIn, loading, user, cartCount, removeFromCart, refreshUser } = useCart();
+    const purchasedItems = user?.purchases || [];
 
     useEffect(() => {
         if (!loading && !isLoggedIn) {
             router.replace("/login?redirect=/dashboard");
         }
     }, [loading, isLoggedIn, router]);
+
+    useEffect(() => {
+        if (!loading && isLoggedIn) {
+            refreshUser();
+        }
+    }, [loading, isLoggedIn, refreshUser]);
 
     // --- Analytics derived from cart items ---
     const categoryFrequency = useMemo(() => {
@@ -45,12 +52,12 @@ export default function DashboardPage() {
 
     const storeFrequency = useMemo(() => {
         const freq: Record<string, { name: string; count: number }> = {};
-        cartItems.forEach(item => {
+        [...cartItems, ...purchasedItems].forEach(item => {
             if (!freq[item.storeId]) freq[item.storeId] = { name: item.storeName, count: 0 };
             freq[item.storeId].count += 1;
         });
         return Object.entries(freq).sort((a, b) => b[1].count - a[1].count);
-    }, [cartItems]);
+    }, [cartItems, purchasedItems]);
 
     const topCategory = categoryFrequency[0]?.[0] || null;
     const topOccasion = occasionFrequency[0]?.[0] || null;
@@ -61,6 +68,7 @@ export default function DashboardPage() {
     const unsavedCategories = allCategories.filter(c => !savedCategories.has(c));
 
     const recentItems = [...cartItems].reverse().slice(0, 4);
+    const recentPurchases = [...purchasedItems].slice(0, 6);
 
     if (loading) {
         return (
@@ -114,6 +122,10 @@ export default function DashboardPage() {
                                     <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm">
                                         <p className="text-3xl font-bold text-gray-900">{storeFrequency.length}</p>
                                         <p className="text-xs text-gray-400 mt-1 uppercase tracking-wider">Stores Visited</p>
+                                    </div>
+                                    <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center shadow-sm col-span-2">
+                                        <p className="text-3xl font-bold text-gray-900">{purchasedItems.length}</p>
+                                        <p className="text-xs text-gray-400 mt-1 uppercase tracking-wider">Items Bought</p>
                                     </div>
                                 </div>
                             </FadeIn>
@@ -223,6 +235,40 @@ export default function DashboardPage() {
                                                     <p className="text-xs font-medium text-gray-900 truncate">{item.name}</p>
                                                     <p className="text-xs text-gray-400 truncate">{item.storeName}</p>
                                                 </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </FadeIn>
+
+                            {/* Bought items from DB */}
+                            <FadeIn>
+                                <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+                                    <div className="flex items-center justify-between px-6 py-4 border-b border-gray-50">
+                                        <h2 className="font-bold text-gray-900">Bought Items</h2>
+                                        <span className="text-sm text-gray-400 font-medium">{purchasedItems.length}</span>
+                                    </div>
+
+                                    {recentPurchases.length === 0 ? (
+                                        <div className="text-center py-12">
+                                            <div className="text-5xl mb-3">✅</div>
+                                            <p className="text-gray-400 text-sm">No purchases yet.</p>
+                                        </div>
+                                    ) : (
+                                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-0 divide-x divide-y divide-gray-50">
+                                            {recentPurchases.map((item, index) => (
+                                                <Link
+                                                    key={`${item.id}-${item.purchasedAt}-${index}`}
+                                                    href={`/stores/${item.storeId}`}
+                                                    className="group relative p-3 hover:bg-gray-50 transition-colors"
+                                                >
+                                                    <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-gray-100 mb-2">
+                                                        <Image src={item.image} alt={item.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                                                    </div>
+                                                    <p className="text-xs font-medium text-gray-900 truncate">{item.name}</p>
+                                                    <p className="text-xs text-gray-400 truncate">{item.storeName}</p>
+                                                    <p className="text-xs text-gray-500 mt-0.5">₹{Number(item.price ?? 500).toLocaleString()}</p>
+                                                </Link>
                                             ))}
                                         </div>
                                     )}

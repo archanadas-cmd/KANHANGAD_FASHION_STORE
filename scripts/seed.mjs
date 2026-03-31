@@ -15,8 +15,8 @@ const MONGODB_URI = 'mongodb://localhost:27017/kanhangad-fashion';
 const StoreSchema = new mongoose.Schema({
     id: { type: String, required: true, unique: true },
     name: String, category: String, subcategory: String,
-    description: String, location: String, image: String,
-    whatsapp: String, featured: Boolean, available: Boolean,
+    description: String, tagline: String, location: String, image: String,
+    whatsapp: String, featured: Boolean, available: Boolean, active: Boolean,
 }, { timestamps: true });
 
 const ProductSchema = new mongoose.Schema({

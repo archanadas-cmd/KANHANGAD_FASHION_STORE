@@ -1,24 +1,52 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import storesData from "@/data/stores.json";
-import productsData from "@/data/products.json";
 import { FadeIn } from "../../components/MotionComponents";
 import WhatsAppIcon from "../../components/icons/WhatsAppIcon";
+import { motion } from "framer-motion";
+
+interface StoreData {
+    id: string;
+    name: string;
+    category: string;
+    subcategory: string;
+    description: string;
+    tagline: string;
+    location: string;
+    image: string;
+    whatsapp: string;
+}
 
 export default function StoreDetailPage() {
     const params = useParams();
     const storeId = params.id as string;
 
-    // Find the store by ID
-    const storeData = storesData.find(store => store.id === storeId);
+    const [storeData, setStoreData] = useState<StoreData | null>(null);
+    const [storeNotFound, setStoreNotFound] = useState(false);
+    // Products from MongoDB
+    const [allProducts, setAllProducts] = useState<{ id: string; name: string; image: string; available: boolean; featured?: boolean; subcategory?: string; price?: number; occasion?: string }[]>([]);
+
+    useEffect(() => {
+        if (!storeId) return;
+        fetch(`/api/stores/${storeId}`)
+            .then(r => {
+                if (r.status === 404) { setStoreNotFound(true); return null; }
+                return r.json();
+            })
+            .then(data => { if (data?.store) setStoreData(data.store); })
+            .catch(() => setStoreNotFound(true));
+        fetch(`/api/products?storeId=${storeId}`)
+            .then(r => r.json())
+            .then(data => setAllProducts(data.products || []));
+    }, [storeId]);
 
     // If store not found, show error
-    if (!storeData) {
+    if (storeNotFound) {
         return (
             <>
                 <Navbar />
@@ -36,17 +64,27 @@ export default function StoreDetailPage() {
         );
     }
 
-    // Get products for this store, grouped by name
-    const allProducts = productsData.filter(product => product.storeId === storeId);
+    // Loading state
+    if (!storeData && !storeNotFound) {
+        return (
+            <>
+                <Navbar />
+                <main className="min-h-screen flex items-center justify-center">
+                    <div className="w-8 h-8 border-2 border-gray-300 border-t-gray-900 rounded-full animate-spin" />
+                </main>
+                <Footer />
+            </>
+        );
+    }
 
-    // Group by product name → one card per category
+    // Group by subcategory (or name if subcategory is empty) → one card per category
     const categoryMap = new Map<string, { id: string; name: string; image: string; available: boolean; count: number }>();
     allProducts.forEach(product => {
-        const key = product.name;
+        const key = (product as any).subcategory || product.name;
         if (!categoryMap.has(key)) {
             categoryMap.set(key, {
                 id: product.id,
-                name: product.name,
+                name: key,
                 image: product.image,
                 available: product.available,
                 count: 1,
@@ -56,6 +94,10 @@ export default function StoreDetailPage() {
         }
     });
     const products = Array.from(categoryMap.values());
+    const featuredProducts = allProducts.filter((p) => p.featured && p.available).slice(0, 6);
+    const fallbackProducts = allProducts.filter((p) => p.available).slice(0, 6);
+    const hasFeatured = featuredProducts.length > 0;
+    const spotlightProducts = hasFeatured ? featuredProducts : fallbackProducts;
 
     // How to shop steps
     const shopSteps = [
@@ -130,6 +172,83 @@ export default function StoreDetailPage() {
                                 </nav>
                             </FadeIn>
                         </div>
+                    </div>
+                </section>
+
+                {/* Featured Products Section */}
+                <section className="py-20 md:py-28 bg-gray-50 border-y border-gray-100">
+                    <div className="container mx-auto px-4">
+                        <FadeIn>
+                            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+                                <div>
+                                    <p className="text-[11px] uppercase tracking-[0.25em] text-gray-400 mb-3">Store Highlights</p>
+                                    <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900">
+                                        {hasFeatured ? "Featured Products" : "Popular Picks"}
+                                    </h2>
+                                    <p className="text-gray-600 mt-3 max-w-2xl">
+                                        {hasFeatured
+                                            ? `Handpicked styles from ${storeData.name}. Explore the standout pieces customers love most.`
+                                            : `Top available styles from ${storeData.name}. Mark products as featured in store admin to control this section.`}
+                                    </p>
+                                </div>
+                                <Link
+                                    href={`/shop/${encodeURIComponent(storeData.category)}`}
+                                    className="inline-flex items-center text-sm font-medium text-gray-800 hover:text-black border-b border-gray-300 hover:border-gray-900 pb-1"
+                                >
+                                    Browse More from This Category →
+                                </Link>
+                            </div>
+                        </FadeIn>
+
+                        {spotlightProducts.length === 0 ? (
+                            <FadeIn>
+                                <div className="text-center py-12 border border-gray-200 rounded-2xl bg-white">
+                                    <p className="text-gray-500">No products available for this store yet.</p>
+                                </div>
+                            </FadeIn>
+                        ) : (
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
+                                {spotlightProducts.map((product, idx) => {
+                                    const targetSlug = (product.subcategory || product.name).toLowerCase().replace(/\s+/g, "-");
+                                    return (
+                                        <motion.div
+                                            key={product.id}
+                                            initial={{ opacity: 0, y: 24 }}
+                                            whileInView={{ opacity: 1, y: 0 }}
+                                            viewport={{ once: true, amount: 0.25 }}
+                                            transition={{ duration: 0.5, delay: idx * 0.06 }}
+                                        >
+                                            <Link
+                                                href={`/stores/${storeData.id}/products/${targetSlug}`}
+                                                className="group block"
+                                            >
+                                                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-gray-100 mb-3">
+                                                    <Image
+                                                        src={product.image}
+                                                        alt={product.name}
+                                                        fill
+                                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                                    />
+                                                    <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                                                    <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider font-semibold text-white bg-black/55 border border-white/30 rounded-full px-2.5 py-1">
+                                                        {hasFeatured ? "Featured" : "Popular"}
+                                                    </span>
+                                                    {product.price && product.price > 0 && (
+                                                        <span className="absolute bottom-3 left-3 text-white text-sm font-semibold">
+                                                            ₹{product.price.toLocaleString()}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <h3 className="text-sm md:text-base font-semibold text-gray-900 truncate">{product.name}</h3>
+                                                {product.occasion && (
+                                                    <p className="text-xs text-gray-500 mt-0.5 truncate">{product.occasion}</p>
+                                                )}
+                                            </Link>
+                                        </motion.div>
+                                    );
+                                })}
+                            </div>
+                        )}
                     </div>
                 </section>
 
@@ -314,6 +433,7 @@ export default function StoreDetailPage() {
                         </FadeIn>
                     </div>
                 </section>
+
             </main>
             <Footer />
         </>

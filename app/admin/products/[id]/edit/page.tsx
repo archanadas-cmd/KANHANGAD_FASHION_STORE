@@ -20,12 +20,14 @@ export default function EditProductPage() {
     const [formData, setFormData] = useState({
         name: '',
         storeId: '',
-        storeName: '',
         category: '',
         occasion: '',
+        subcategory: '',
         image: '',
         available: true,
-        displayOnHomepage: false,
+        featured: false,
+        price: 500,
+        stock: 100,
     });
 
     const fetchStores = async () => {
@@ -42,22 +44,21 @@ export default function EditProductPage() {
 
     const fetchProduct = useCallback(async () => {
         try {
-            const response = await fetch('/api/admin/products');
+            const response = await fetch(`/api/admin/products/${params.id}`);
             if (response.ok) {
-                const products: Product[] = await response.json();
-                const product = products.find((p) => p.id === params.id);
-                if (product) {
-                    setFormData({
-                        name: product.name,
-                        storeId: product.storeId,
-                        storeName: product.storeName,
-                        category: product.category,
-                        occasion: product.occasion,
-                        image: product.image,
-                        available: product.available,
-                        displayOnHomepage: product.displayOnHomepage,
-                    });
-                }
+                const product: Product = await response.json();
+                setFormData({
+                    name: product.name,
+                    storeId: product.storeId,
+                    category: product.category,
+                    occasion: product.occasion || '',
+                    subcategory: product.subcategory || '',
+                    image: product.image,
+                    available: product.available,
+                    featured: product.featured ?? false,
+                    price: product.price ?? 500,
+                    stock: product.stock ?? 100,
+                });
             }
         } catch (error) {
             console.error('Error fetching product:', error);
@@ -72,12 +73,7 @@ export default function EditProductPage() {
     }, [fetchProduct]);
 
     const handleStoreChange = (storeId: string) => {
-        const store = stores.find((s) => s.id === storeId);
-        setFormData({
-            ...formData,
-            storeId,
-            storeName: store?.name || '',
-        });
+        setFormData({ ...formData, storeId });
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -203,6 +199,36 @@ export default function EditProductPage() {
                         label="Product Image"
                     />
 
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Price (₹)
+                            </label>
+                            <input
+                                type="number"
+                                min={0}
+                                value={formData.price}
+                                onChange={(e) => {
+                                    const value = parseFloat(e.target.value);
+                                    setFormData({ ...formData, price: Number.isNaN(value) ? 500 : value });
+                                }}
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Stock
+                            </label>
+                            <input
+                                type="number"
+                                min={0}
+                                value={formData.stock}
+                                onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                            />
+                        </div>
+                    </div>
+
                     <div className="flex items-center gap-3">
                         <input
                             type="checkbox"
@@ -219,13 +245,13 @@ export default function EditProductPage() {
                     <div className="flex items-center gap-3">
                         <input
                             type="checkbox"
-                            id="displayOnHomepage"
-                            checked={formData.displayOnHomepage}
-                            onChange={(e) => setFormData({ ...formData, displayOnHomepage: e.target.checked })}
+                            id="featured"
+                            checked={formData.featured}
+                            onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
                             className="w-5 h-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900"
                         />
-                        <label htmlFor="displayOnHomepage" className="text-sm font-medium text-gray-700">
-                            Display on Homepage
+                        <label htmlFor="featured" className="text-sm font-medium text-gray-700">
+                            Featured product
                         </label>
                     </div>
 

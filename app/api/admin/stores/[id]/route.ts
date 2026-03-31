@@ -1,6 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/auth';
-import { readStores, writeStores } from '@/lib/fileStorage';
+import { connectDB } from '@/lib/db';
+import Store from '@/lib/models/Store';
+
+export async function GET(
+    _request: NextRequest,
+    { params }: { params: Promise<{ id: string }> }
+) {
+    try {
+        const session = await getAdminSession();
+        if (!session.authenticated) {
+            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+        }
+        const { id } = await params;
+        await connectDB();
+        const store = await Store.findOne({ id }).lean();
+        if (!store) return NextResponse.json({ error: 'Store not found' }, { status: 404 });
+        return NextResponse.json(store);
+    } catch (error) {
+        console.error('Error fetching store:', error);
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+    }
+}
 
 export async function PUT(
     request: NextRequest,
@@ -14,34 +35,22 @@ export async function PUT(
 
         const { id } = await params;
         const body = await request.json();
-        const stores = readStores();
-
-        const storeIndex = stores.findIndex((s) => s.id === id);
-        if (storeIndex === -1) {
-            return NextResponse.json({ error: 'Store not found' }, { status: 404 });
-        }
-
-        stores[storeIndex] = {
-            ...stores[storeIndex],
-            ...body,
-            id, // Ensure ID doesn't change
-            updatedAt: new Date().toISOString(),
-        };
-
-        writeStores(stores);
-
-        return NextResponse.json(stores[storeIndex]);
+        await connectDB();
+        const store = await Store.findOneAndUpdate(
+            { id },
+            { $set: { ...body, id } },
+            { new: true }
+        );
+        if (!store) return NextResponse.json({ error: 'Store not found' }, { status: 404 });
+        return NextResponse.json(store);
     } catch (error) {
         console.error('Error updating store:', error);
-        return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
 
 export async function DELETE(
-    request: NextRequest,
+    _request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
@@ -49,24 +58,13 @@ export async function DELETE(
         if (!session.authenticated) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
-
         const { id } = await params;
-        const stores = readStores();
-
-        const filteredStores = stores.filter((s) => s.id !== id);
-
-        if (filteredStores.length === stores.length) {
-            return NextResponse.json({ error: 'Store not found' }, { status: 404 });
-        }
-
-        writeStores(filteredStores);
-
+        await connectDB();
+        const result = await Store.findOneAndDelete({ id });
+        if (!result) return NextResponse.json({ error: 'Store not found' }, { status: 404 });
         return NextResponse.json({ success: true });
     } catch (error) {
         console.error('Error deleting store:', error);
-        return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

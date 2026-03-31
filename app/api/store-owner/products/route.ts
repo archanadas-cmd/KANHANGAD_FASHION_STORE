@@ -25,7 +25,15 @@ export async function GET(req: NextRequest) {
     if (!owner) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     await connectDB();
-    const products = await Product.find({ storeId: owner.storeId }).lean();
+    const rawProducts = await Product.find({ storeId: owner.storeId }).lean();
+    const products = rawProducts.map((p) => ({
+        ...p,
+        price: p.price ?? 500,
+        stock: p.stock ?? 100,
+        subcategory: p.subcategory || '',
+        color: p.color || '',
+        sizes: Array.isArray(p.sizes) ? p.sizes : [],
+    }));
     return NextResponse.json({ products });
 }
 
@@ -36,7 +44,7 @@ export async function POST(req: NextRequest) {
 
     await connectDB();
     const body = await req.json();
-    const { name, category, occasion, image, stock, featured } = body;
+    const { name, category, subcategory, occasion, color, sizes, image, stock, featured, price } = body;
 
     if (!name || !category || !image) {
         return NextResponse.json({ error: 'name, category and image are required' }, { status: 400 });
@@ -48,11 +56,15 @@ export async function POST(req: NextRequest) {
         name,
         storeId: owner.storeId,
         category,
+        subcategory: subcategory || '',
         occasion: occasion || '',
+        color: color || '',
+        sizes: Array.isArray(sizes) ? sizes.filter((s: unknown) => typeof s === 'string' && s.trim().length > 0).map((s: string) => s.trim()) : [],
         image,
         stock: stock ?? 100,
         available: (stock ?? 100) > 0,
         featured: featured ?? false,
+        price: price ?? 500,
     });
 
     return NextResponse.json({ product }, { status: 201 });

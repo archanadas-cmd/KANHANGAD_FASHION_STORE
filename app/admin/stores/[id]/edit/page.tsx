@@ -15,7 +15,9 @@ export default function EditStorePage() {
     const [fetching, setFetching] = useState(true);
     const [formData, setFormData] = useState({
         name: '',
-        category: 'Men' as 'Men' | 'Women' | 'Premium',
+        category: "Men's Fashion",
+        subcategory: '',
+        tagline: '',
         location: '',
         image: '',
         whatsapp: '',
@@ -25,21 +27,20 @@ export default function EditStorePage() {
 
     const fetchStore = useCallback(async () => {
         try {
-            const response = await fetch('/api/admin/stores');
+            const response = await fetch(`/api/admin/stores/${params.id}`);
             if (response.ok) {
-                const stores: Store[] = await response.json();
-                const store = stores.find((s) => s.id === params.id);
-                if (store) {
-                    setFormData({
-                        name: store.name,
-                        category: store.category,
-                        location: store.location,
-                        image: store.image,
-                        whatsapp: store.whatsapp,
-                        description: store.description,
-                        active: store.active,
-                    });
-                }
+                const store: Store = await response.json();
+                setFormData({
+                    name: store.name,
+                    category: store.category,
+                    subcategory: store.subcategory || '',
+                    tagline: store.tagline || '',
+                    location: store.location,
+                    image: store.image,
+                    whatsapp: store.whatsapp,
+                    description: store.description,
+                    active: store.active,
+                });
             }
         } catch (error) {
             console.error('Error fetching store:', error);
@@ -118,15 +119,28 @@ export default function EditStorePage() {
                         </label>
                         <select
                             value={formData.category}
-                            onChange={(e) => setFormData({ ...formData, category: e.target.value as 'Men' | 'Women' | 'Premium' })}
+                            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
                             required
                         >
-                            <option value="Men">Men</option>
-                            <option value="Women">Women</option>
-                            <option value="Premium">Premium</option>
+                            <option value="Men's Fashion">Men&apos;s Fashion</option>
+                            <option value="Women's Fashion">Women&apos;s Fashion</option>
+                            <option value="Kids Fashion">Kids Fashion</option>
+                            <option value="Unisex">Unisex</option>
                         </select>
                     </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Sub-category / Speciality
+                        </label>
+                        <input
+                            type="text"
+                            value={formData.subcategory}
+                            onChange={(e) => setFormData({ ...formData, subcategory: e.target.value })}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                            placeholder="e.g. Premium · Casual · Streetwear"
+                        />                    </div>
 
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -157,6 +171,19 @@ export default function EditStorePage() {
                             onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
                             required
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Tagline
+                        </label>
+                        <input
+                            type="text"
+                            value={formData.tagline}
+                            onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                            placeholder="e.g. Where Style Meets Tradition"
                         />
                     </div>
 

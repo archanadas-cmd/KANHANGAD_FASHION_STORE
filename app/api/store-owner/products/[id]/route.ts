@@ -19,23 +19,29 @@ async function verifyStoreOwner(req: NextRequest) {
 }
 
 // PUT  /api/store-owner/products/[id]  → update product fields or stock
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const owner = await verifyStoreOwner(req);
     if (!owner) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
+    const { id } = await params;
     await connectDB();
-    const product = await Product.findOne({ id: params.id });
+    const product = await Product.findOne({ id });
     if (!product) return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     if (product.storeId !== owner.storeId) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
     const body = await req.json();
-    const allowedFields = ['name', 'category', 'occasion', 'image', 'stock', 'featured', 'available'];
+    const allowedFields = ['name', 'category', 'subcategory', 'occasion', 'color', 'sizes', 'image', 'stock', 'featured', 'available', 'price'];
     for (const key of allowedFields) {
         if (key in body) {
-            (product as Record<string, unknown>)[key] = body[key];
+            if (key === 'sizes') {
+                (product as Record<string, unknown>)[key] = Array.isArray(body[key])
+                    ? body[key].filter((s: unknown) => typeof s === 'string' && s.trim().length > 0).map((s: string) => s.trim())
+                    : [];
+            } else {
+                (product as Record<string, unknown>)[key] = body[key];
+            }
         }
     }
-    // Auto-set available based on stock
     if ('stock' in body) {
         product.available = body.stock > 0;
     }
@@ -45,12 +51,13 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 // DELETE /api/store-owner/products/[id]
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
     const owner = await verifyStoreOwner(req);
     if (!owner) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
+    const { id } = await params;
     await connectDB();
-    const product = await Product.findOne({ id: params.id });
+    const product = await Product.findOne({ id });
     if (!product) return NextResponse.json({ error: 'Product not found' }, { status: 404 });
     if (product.storeId !== owner.storeId) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 

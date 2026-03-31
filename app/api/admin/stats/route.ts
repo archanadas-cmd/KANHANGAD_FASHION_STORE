@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { getAdminSession } from '@/lib/auth';
-import { readStores, readProducts } from '@/lib/fileStorage';
+import { connectDB } from '@/lib/db';
+import Store from '@/lib/models/Store';
+import Product from '@/lib/models/Product';
 import { DashboardStats } from '@/types/admin';
 
 export async function GET() {
@@ -10,40 +12,39 @@ export async function GET() {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const stores = readStores();
-        const products = readProducts();
+        await connectDB();
 
-        const activeStores = stores.filter((s) => s.active).length;
-        const availableProducts = products.filter((p) => p.available).length;
+        const [totalStores, totalProducts, activeStores, availableProducts, recentStoresRaw, recentProductsRaw] =
+            await Promise.all([
+                Store.countDocuments(),
+                Product.countDocuments(),
+                Store.countDocuments({ active: true }),
+                Product.countDocuments({ available: true }),
+                Store.find().sort({ createdAt: -1 }).limit(3).lean(),
+                Product.find().sort({ createdAt: -1 }).limit(3).lean(),
+            ]);
 
-        // Get recent items (last 5)
-        const recentStores = stores
-            .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-            .slice(0, 3)
-            .map((s) => ({
-                id: s.id,
-                name: s.name,
-                type: 'store' as const,
-                createdAt: s.createdAt,
-            }));
+        const recentStores = recentStoresRaw.map((s) => ({
+            id: s.id,
+            name: s.name,
+            type: 'store' as const,
+            createdAt: (s as unknown as { createdAt?: Date }).createdAt?.toISOString() ?? new Date().toISOString(),
+        }));
 
-        const recentProducts = products
-            .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-            .slice(0, 3)
-            .map((p) => ({
-                id: p.id,
-                name: p.name,
-                type: 'product' as const,
-                createdAt: p.createdAt,
-            }));
+        const recentProducts = recentProductsRaw.map((p) => ({
+            id: p.id,
+            name: p.name,
+            type: 'product' as const,
+            createdAt: (p as unknown as { createdAt?: Date }).createdAt?.toISOString() ?? new Date().toISOString(),
+        }));
 
         const recentItems = [...recentStores, ...recentProducts]
             .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
             .slice(0, 5);
 
         const stats: DashboardStats = {
-            totalStores: stores.length,
-            totalProducts: products.length,
+            totalStores,
+            totalProducts,
             activeStores,
             availableProducts,
             recentItems,
@@ -52,9 +53,6 @@ export async function GET() {
         return NextResponse.json(stats);
     } catch (error) {
         console.error('Error fetching stats:', error);
-        return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

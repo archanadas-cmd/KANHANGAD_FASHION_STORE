@@ -12,7 +12,9 @@ export default function NewStorePage() {
     const [loading, setLoading] = useState(false);
     const [formData, setFormData] = useState({
         name: '',
-        category: 'Men' as 'Men' | 'Women' | 'Premium',
+        category: "Men's Fashion",
+        subcategory: '',
+        tagline: '',
         location: 'Kanhangad',
         image: '',
         whatsapp: '',
@@ -79,14 +81,28 @@ export default function NewStorePage() {
                         </label>
                         <select
                             value={formData.category}
-                            onChange={(e) => setFormData({ ...formData, category: e.target.value as 'Men' | 'Women' | 'Premium' })}
+                            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
                             required
                         >
-                            <option value="Men">Men</option>
-                            <option value="Women">Women</option>
-                            <option value="Premium">Premium</option>
+                            <option value="Men's Fashion">Men&apos;s Fashion</option>
+                            <option value="Women's Fashion">Women&apos;s Fashion</option>
+                            <option value="Kids Fashion">Kids Fashion</option>
+                            <option value="Unisex">Unisex</option>
                         </select>
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Sub-category / Speciality
+                        </label>
+                        <input
+                            type="text"
+                            value={formData.subcategory}
+                            onChange={(e) => setFormData({ ...formData, subcategory: e.target.value })}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                            placeholder="e.g. Premium · Casual · Streetwear"
+                        />
                     </div>
 
                     <div>
@@ -120,6 +136,19 @@ export default function NewStorePage() {
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
                             placeholder="+91 9876543210"
                             required
+                        />
+                    </div>
+
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Tagline
+                        </label>
+                        <input
+                            type="text"
+                            value={formData.tagline}
+                            onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                            placeholder="e.g. Where Style Meets Tradition"
                         />
                     </div>
 

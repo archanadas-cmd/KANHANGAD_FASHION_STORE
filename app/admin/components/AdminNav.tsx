@@ -13,6 +13,7 @@ export default function AdminNav() {
         { href: '/admin', label: 'Dashboard', icon: '📊' },
         { href: '/admin/stores', label: 'Stores', icon: '🏪' },
         { href: '/admin/products', label: 'Products', icon: '👕' },
+        { href: '/admin/store-owners', label: 'Store Owners', icon: '🔑' },
     ];
 
     const handleLogout = async () => {

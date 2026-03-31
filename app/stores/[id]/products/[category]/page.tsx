@@ -23,9 +23,11 @@ export default async function CategoryPage({ params }: PageProps) {
     await connectDB();
     const allStoreProducts = await Product.find({ storeId: id }).lean();
 
-    const products = allStoreProducts.filter(p =>
-        p.name.toLowerCase().replace(/\s+/g, "-") === category
-    );
+    const products = allStoreProducts.filter(p => {
+        const nameSlug = p.name.toLowerCase().replace(/\s+/g, "-");
+        const subCatSlug = (p as any).subcategory?.toLowerCase().replace(/\s+/g, "-");
+        return nameSlug === category || subCatSlug === category;
+    });
 
     // Derive display name from product name or slug
     const categoryName = products.length > 0
@@ -42,10 +44,14 @@ export default async function CategoryPage({ params }: PageProps) {
             products={products.map(p => ({
                 id: p.id,
                 name: p.name,
+                subcategory: (p as any).subcategory || "",
                 image: p.image,
                 occasion: p.occasion,
+                color: (p as any).color || "",
+                sizes: Array.isArray((p as any).sizes) ? (p as any).sizes : [],
                 available: p.available,
                 stock: p.stock ?? 100,
+                price: p.price ?? 500,
                 storeId: p.storeId,
             }))}
         />

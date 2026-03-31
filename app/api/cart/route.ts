@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 import { connectDB } from '@/lib/db';
 import User from '@/lib/models/User';
+import Product from '@/lib/models/Product';
 import { CartItemType } from '@/lib/models/User';
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || 'secret');
@@ -38,10 +39,16 @@ export async function POST(req: NextRequest) {
     const user = await User.findById(userId);
     if (!user) return NextResponse.json({ error: 'User not found' }, { status: 404 });
 
+    const product = await Product.findOne({ id: item.id }).select('price').lean();
+    const normalizedItem: CartItemType = {
+        ...item,
+        price: item.price ?? product?.price ?? 500,
+    };
+
     // Avoid duplicate
     const alreadyIn = user.cart.some((c: CartItemType) => c.id === item.id);
     if (!alreadyIn) {
-        user.cart.push(item);
+        user.cart.push(normalizedItem);
         await user.save();
     }
 

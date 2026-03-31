@@ -9,6 +9,7 @@ export type CartItem = {
   name: string;
   image: string;
   occasion: string;
+  price?: number;
 };
 
 export type UserSession = {
@@ -16,6 +17,7 @@ export type UserSession = {
   name: string;
   email: string;
   phone: string;
+  purchases?: Array<CartItem & { purchasedAt: string }>;
 };
 
 type CartContextType = {
@@ -25,6 +27,7 @@ type CartContextType = {
   addToCart: (item: CartItem) => Promise<void>;
   removeFromCart: (id: string) => Promise<void>;
   clearCart: () => Promise<void>;
+  checkoutCart: () => Promise<{ ok: boolean; message?: string; purchasedCount?: number; totalAmount?: number }>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
   cartCount: number;
@@ -90,6 +93,28 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (res.ok) setCartItems([]);
   }, []);
 
+  const checkoutCart = useCallback(async () => {
+    try {
+      const res = await fetch("/api/cart/checkout", { method: "POST" });
+      const data = await res.json();
+
+      if (res.ok) {
+        setCartItems(data.cart || []);
+        await refreshUser();
+        return {
+          ok: true,
+          message: data.message,
+          purchasedCount: data.purchasedCount,
+          totalAmount: data.totalAmount,
+        };
+      }
+
+      return { ok: false, message: data.error || "Checkout failed" };
+    } catch {
+      return { ok: false, message: "Checkout failed" };
+    }
+  }, [refreshUser]);
+
   const logout = useCallback(async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     setUser(null);
@@ -105,6 +130,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         addToCart,
         removeFromCart,
         clearCart,
+        checkoutCart,
         logout,
         refreshUser,
         cartCount: cartItems.length,

@@ -1,11 +1,13 @@
 export interface Store {
     id: string;
     name: string;
-    category: 'Men' | 'Women' | 'Premium';
+    category: string;
+    subcategory?: string;
     location: string;
     image: string;
     whatsapp: string;
     description: string;
+    tagline?: string;
     active: boolean;
     createdAt: string;
     updatedAt: string;
@@ -15,12 +17,16 @@ export interface Product {
     id: string;
     name: string;
     storeId: string;
-    storeName: string;
+    storeName?: string;
     category: string;
+    subcategory?: string;
     occasion: string;
     image: string;
     available: boolean;
-    displayOnHomepage: boolean;
+    featured?: boolean;
+    displayOnHomepage?: boolean;
+    price?: number;
+    stock?: number;
     createdAt: string;
     updatedAt: string;
 }

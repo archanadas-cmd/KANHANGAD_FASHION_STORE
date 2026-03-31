@@ -28,6 +28,7 @@ export async function GET(req: NextRequest) {
                 email: user.email,
                 phone: user.phone,
                 cart: user.cart,
+                purchases: user.purchases || [],
             }
         });
     } catch {

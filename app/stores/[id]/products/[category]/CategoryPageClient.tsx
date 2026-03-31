@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,10 +12,14 @@ import { useCart } from "../../../../components/CartContext";
 type RealProduct = {
     id: string;
     name: string;
+    subcategory: string;
     image: string;
     occasion: string;
+    color: string;
+    sizes: string[];
     available: boolean;
     stock: number;
+    price: number;
     storeId: string;
 };
 
@@ -35,7 +39,7 @@ export default function CategoryPageClient({
     products: RealProduct[];
 }) {
     const router = useRouter();
-    const { isLoggedIn, addToCart, cartItems } = useCart();
+    const { isLoggedIn, addToCart, removeFromCart, cartItems } = useCart();
 
     // Login modal state
     const [showLoginModal, setShowLoginModal] = useState(false);
@@ -51,18 +55,67 @@ export default function CategoryPageClient({
         return Array.from(occ).sort();
     }, [products]);
 
+    const allColors = useMemo(() => {
+        const colors = new Set<string>();
+        products.forEach((p) => {
+            const value = p.color?.trim();
+            if (value) colors.add(value);
+        });
+        return Array.from(colors).sort();
+    }, [products]);
+
+    const allSizes = useMemo(() => {
+        const sizes = new Set<string>();
+        products.forEach((p) => {
+            (p.sizes || []).forEach((s) => {
+                const size = s.trim();
+                if (size) sizes.add(size);
+            });
+        });
+        return Array.from(sizes);
+    }, [products]);
+
+    const maxPrice = useMemo(() => {
+        const prices = products.map((p) => Number(p.price || 0));
+        return Math.max(...prices, 500);
+    }, [products]);
+
     const [selectedOccasions, setSelectedOccasions] = useState<string[]>([]);
+    const [selectedColors, setSelectedColors] = useState<string[]>([]);
+    const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+    const [selectedMaxPrice, setSelectedMaxPrice] = useState<number>(maxPrice);
+
+    useEffect(() => {
+        if (selectedMaxPrice > maxPrice) {
+            setSelectedMaxPrice(maxPrice);
+        }
+    }, [maxPrice, selectedMaxPrice]);
 
     const filteredProducts = useMemo(() => {
-        if (selectedOccasions.length === 0) return products;
-        return products.filter(p =>
-            selectedOccasions.some(o => p.occasion.includes(o))
-        );
-    }, [products, selectedOccasions]);
+        return products.filter((p) => {
+            const matchesOccasion = selectedOccasions.length === 0 || selectedOccasions.some((o) => p.occasion.includes(o));
+            const matchesColor = selectedColors.length === 0 || selectedColors.includes(p.color);
+            const matchesSize = selectedSizes.length === 0 || selectedSizes.some((s) => (p.sizes || []).includes(s));
+            const matchesPrice = Number(p.price || 0) <= selectedMaxPrice;
+            return matchesOccasion && matchesColor && matchesSize && matchesPrice;
+        });
+    }, [products, selectedOccasions, selectedColors, selectedSizes, selectedMaxPrice]);
 
     const toggleOccasion = (occ: string) => {
         setSelectedOccasions(prev =>
             prev.includes(occ) ? prev.filter(o => o !== occ) : [...prev, occ]
+        );
+    };
+
+    const toggleColor = (color: string) => {
+        setSelectedColors(prev =>
+            prev.includes(color) ? prev.filter(c => c !== color) : [...prev, color]
+        );
+    };
+
+    const toggleSize = (size: string) => {
+        setSelectedSizes(prev =>
+            prev.includes(size) ? prev.filter(s => s !== size) : [...prev, size]
         );
     };
 
@@ -79,9 +132,15 @@ export default function CategoryPageClient({
             name: product.name,
             image: product.image,
             occasion: product.occasion,
+            price: product.price,
         });
         setAddedId(product.id);
         setTimeout(() => setAddedId(null), 2000);
+    };
+
+    const handleRemoveFromCart = async (productId: string) => {
+        await removeFromCart(productId);
+        if (addedId === productId) setAddedId(null);
     };
 
     const isInCart = (pid: string) => cartItems.some(c => c.id === pid);
@@ -134,9 +193,14 @@ export default function CategoryPageClient({
                                 <div className="sticky top-24 bg-gray-50 border border-gray-200 rounded-2xl p-6">
                                     <div className="flex items-center justify-between mb-5">
                                         <h2 className="text-base font-bold font-heading">Filters</h2>
-                                        {selectedOccasions.length > 0 && (
+                                        {(selectedOccasions.length > 0 || selectedColors.length > 0 || selectedSizes.length > 0 || selectedMaxPrice < maxPrice) && (
                                             <button
-                                                onClick={() => setSelectedOccasions([])}
+                                                onClick={() => {
+                                                    setSelectedOccasions([]);
+                                                    setSelectedColors([]);
+                                                    setSelectedSizes([]);
+                                                    setSelectedMaxPrice(maxPrice);
+                                                }}
                                                 className="text-xs text-primary hover:underline"
                                             >
                                                 Clear
@@ -172,6 +236,76 @@ export default function CategoryPageClient({
                                                 </label>
                                             ))}
                                         </div>
+                                    </div>
+
+                                    {/* Color Filter */}
+                                    <div className="mt-6">
+                                        <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Color</h3>
+                                        <div className="space-y-2 max-h-40 overflow-auto pr-1">
+                                            {allColors.length === 0 && <p className="text-xs text-gray-400">No colors available</p>}
+                                            {allColors.map(color => (
+                                                <label key={color} className="flex items-center gap-2.5 cursor-pointer group">
+                                                    <div
+                                                        onClick={() => toggleColor(color)}
+                                                        className={`w-4 h-4 rounded border-2 flex-shrink-0 flex items-center justify-center cursor-pointer transition-all ${selectedColors.includes(color)
+                                                            ? "bg-gray-900 border-gray-900"
+                                                            : "border-gray-300 group-hover:border-gray-600"
+                                                            }`}
+                                                    >
+                                                        {selectedColors.includes(color) && (
+                                                            <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                                                            </svg>
+                                                        )}
+                                                    </div>
+                                                    <span onClick={() => toggleColor(color)} className="text-sm text-gray-700 group-hover:text-gray-900 cursor-pointer">
+                                                        {color}
+                                                    </span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Size Filter */}
+                                    <div className="mt-6">
+                                        <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Size</h3>
+                                        <div className="space-y-2 max-h-40 overflow-auto pr-1">
+                                            {allSizes.length === 0 && <p className="text-xs text-gray-400">No sizes available</p>}
+                                            {allSizes.map(size => (
+                                                <label key={size} className="flex items-center gap-2.5 cursor-pointer group">
+                                                    <div
+                                                        onClick={() => toggleSize(size)}
+                                                        className={`w-4 h-4 rounded border-2 flex-shrink-0 flex items-center justify-center cursor-pointer transition-all ${selectedSizes.includes(size)
+                                                            ? "bg-gray-900 border-gray-900"
+                                                            : "border-gray-300 group-hover:border-gray-600"
+                                                            }`}
+                                                    >
+                                                        {selectedSizes.includes(size) && (
+                                                            <svg className="w-2.5 h-2.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                                                            </svg>
+                                                        )}
+                                                    </div>
+                                                    <span onClick={() => toggleSize(size)} className="text-sm text-gray-700 group-hover:text-gray-900 cursor-pointer">
+                                                        {size}
+                                                    </span>
+                                                </label>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Price Filter */}
+                                    <div className="mt-6">
+                                        <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-3">Price</h3>
+                                        <input
+                                            type="range"
+                                            min={0}
+                                            max={maxPrice}
+                                            value={selectedMaxPrice}
+                                            onChange={(e) => setSelectedMaxPrice(parseInt(e.target.value) || maxPrice)}
+                                            className="w-full"
+                                        />
+                                        <p className="text-xs text-gray-600 mt-2">Up to ₹{selectedMaxPrice.toLocaleString()}</p>
                                     </div>
                                 </div>
                             </aside>
@@ -221,6 +355,11 @@ export default function CategoryPageClient({
                                                         />
                                                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
 
+                                                        {/* Price badge */}
+                                                        <div className="absolute top-3 left-3 z-10 bg-black/80 text-white text-xs font-bold px-3 py-1.5 rounded-full border border-white/20">
+                                                            ₹{Number(product.price ?? 500).toLocaleString()}
+                                                        </div>
+
                                                         {/* Added to cart badge */}
                                                         {addedId === product.id && (
                                                             <div className="absolute inset-0 flex items-center justify-center">
@@ -243,16 +382,22 @@ export default function CategoryPageClient({
                                                         {/* Add to Cart button on hover — hidden when out of stock */}
                                                         {product.stock > 0 && (
                                                         <div className="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transform translate-y-3 group-hover:translate-y-0 transition-all duration-300">
-                                                            <button
-                                                                onClick={() => handleAddToCart(product)}
-                                                                disabled={isInCart(product.id) || product.stock === 0}
-                                                                className={`w-full py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 shadow-md ${isInCart(product.id)
-                                                                    ? "bg-green-600 text-white cursor-default"
-                                                                    : "bg-white text-gray-900 hover:bg-gray-900 hover:text-white"
-                                                                    }`}
-                                                            >
-                                                                {isInCart(product.id) ? "✓ In Cart" : "Add to Cart"}
-                                                            </button>
+                                                            {isInCart(product.id) ? (
+                                                                <button
+                                                                    onClick={() => handleRemoveFromCart(product.id)}
+                                                                    className="w-full py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 shadow-md bg-red-600 text-white hover:bg-red-700"
+                                                                >
+                                                                    Remove from Cart
+                                                                </button>
+                                                            ) : (
+                                                                <button
+                                                                    onClick={() => handleAddToCart(product)}
+                                                                    disabled={product.stock === 0}
+                                                                    className="w-full py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 shadow-md bg-white text-gray-900 hover:bg-gray-900 hover:text-white"
+                                                                >
+                                                                    Add to Cart
+                                                                </button>
+                                                            )}
                                                         </div>
                                                         )}
                                                     </div>
@@ -262,26 +407,30 @@ export default function CategoryPageClient({
                                                         <div className="flex-1 min-w-0">
                                                             <h3 className="text-sm font-semibold text-gray-900 truncate">{product.name}</h3>
                                                             <p className="text-xs text-gray-400 mt-0.5 line-clamp-1">{product.occasion}</p>
+                                                            {product.color && <p className="text-xs text-gray-500 mt-0.5">{product.color}</p>}
+                                                            {!!product.sizes?.length && <p className="text-xs text-gray-500 mt-0.5">Sizes: {product.sizes.join(", ")}</p>}
+                                                            <p className="text-sm font-bold text-gray-900 mt-1">₹{Number(product.price ?? 500).toLocaleString()}</p>
                                                         </div>
-                                                        <button
-                                                            onClick={() => handleAddToCart(product)}
-                                                            disabled={isInCart(product.id) || product.stock === 0}
-                                                            title={product.stock === 0 ? "Out of Stock" : "Add to Cart"}
-                                                            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all ${isInCart(product.id)
-                                                                ? "bg-green-600 border-green-600 text-white"
-                                                                : "border-gray-200 text-gray-500 hover:border-gray-900 hover:text-gray-900"
-                                                                }`}
-                                                        >
-                                                            {isInCart(product.id) ? (
-                                                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                                                                </svg>
-                                                            ) : (
+                                                        {isInCart(product.id) ? (
+                                                            <button
+                                                                onClick={() => handleRemoveFromCart(product.id)}
+                                                                title="Remove from Cart"
+                                                                className="flex-shrink-0 px-3 h-8 rounded-full flex items-center justify-center border border-red-200 text-red-600 hover:bg-red-600 hover:text-white transition-all text-xs font-semibold"
+                                                            >
+                                                                Remove
+                                                            </button>
+                                                        ) : (
+                                                            <button
+                                                                onClick={() => handleAddToCart(product)}
+                                                                disabled={product.stock === 0}
+                                                                title={product.stock === 0 ? "Out of Stock" : "Add to Cart"}
+                                                                className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center border border-gray-200 text-gray-500 hover:border-gray-900 hover:text-gray-900 transition-all"
+                                                            >
                                                                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                                                                 </svg>
-                                                            )}
-                                                        </button>
+                                                            </button>
+                                                        )}
                                                     </div>
                                                 </div>
                                             </FadeIn>

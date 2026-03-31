@@ -8,12 +8,18 @@ import Image from "next/image";
 import { Store3DCard } from "../components/3D/3DCards";
 import { useRouter, useSearchParams } from "next/navigation";
 import HeroCarousel from "../components/HeroCarousel";
-import storesData from "@/data/stores.json";
 import { useState, useEffect } from "react";
 import { FadeIn, StaggerContainer, StaggerItem } from "../components/MotionComponents";
 
-// Store data - loaded from JSON file
-const allStores = storesData;
+interface StoreItem {
+    id: string;
+    name: string;
+    category: string;
+    subcategory?: string;
+    description: string;
+    image: string;
+    location: string;
+}
 
 // Filter categories
 const categories = ["All", "Men's Fashion", "Women's Fashion", "Kids Fashion", "Streetwear", "Unisex"];
@@ -48,6 +54,14 @@ function StoresContent() {
     const searchParams = useSearchParams();
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [selectedDressType, setSelectedDressType] = useState<string | null>(null);
+    const [allStores, setAllStores] = useState<StoreItem[]>([]);
+
+    useEffect(() => {
+        fetch('/api/stores')
+            .then(r => r.json())
+            .then(data => setAllStores(data.stores || []))
+            .catch(() => {});
+    }, []);
 
     // Handle URL parameters on component mount
     useEffect(() => {

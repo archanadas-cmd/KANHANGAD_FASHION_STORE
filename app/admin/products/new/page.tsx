@@ -18,12 +18,14 @@ export default function NewProductPage() {
     const [formData, setFormData] = useState({
         name: '',
         storeId: '',
-        storeName: '',
         category: '',
         occasion: '',
+        subcategory: '',
         image: '',
         available: true,
-        displayOnHomepage: false,
+        featured: false,
+            price: 500,
+        stock: 100,
     });
 
     useEffect(() => {
@@ -42,12 +44,7 @@ export default function NewProductPage() {
     }, []);
 
     const handleStoreChange = (storeId: string) => {
-        const store = stores.find((s) => s.id === storeId);
-        setFormData({
-            ...formData,
-            storeId,
-            storeName: store?.name || '',
-        });
+        setFormData({ ...formData, storeId });
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -143,13 +140,12 @@ export default function NewProductPage() {
 
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Occasion *
+                            Occasion
                         </label>
                         <select
                             value={formData.occasion}
                             onChange={(e) => setFormData({ ...formData, occasion: e.target.value })}
                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
-                            required
                         >
                             <option value="">Select an occasion</option>
                             {OCCASIONS.map((occ) => (
@@ -158,6 +154,38 @@ export default function NewProductPage() {
                                 </option>
                             ))}
                         </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Price (₹)
+                            </label>
+                            <input
+                                type="number"
+                                min={0}
+                                value={formData.price}
+                                    onChange={(e) => {
+                                        const value = parseFloat(e.target.value);
+                                        setFormData({ ...formData, price: Number.isNaN(value) ? 500 : value });
+                                    }}
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                                    placeholder="500"
+                            />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Stock
+                            </label>
+                            <input
+                                type="number"
+                                min={0}
+                                value={formData.stock}
+                                onChange={(e) => setFormData({ ...formData, stock: parseInt(e.target.value) || 0 })}
+                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent outline-none"
+                                placeholder="100"
+                            />
+                        </div>
                     </div>
 
                     <ImageUpload
@@ -182,13 +210,13 @@ export default function NewProductPage() {
                     <div className="flex items-center gap-3">
                         <input
                             type="checkbox"
-                            id="displayOnHomepage"
-                            checked={formData.displayOnHomepage}
-                            onChange={(e) => setFormData({ ...formData, displayOnHomepage: e.target.checked })}
+                            id="featured"
+                            checked={formData.featured}
+                            onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
                             className="w-5 h-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900"
                         />
-                        <label htmlFor="displayOnHomepage" className="text-sm font-medium text-gray-700">
-                            Display on Homepage
+                        <label htmlFor="featured" className="text-sm font-medium text-gray-700">
+                            Featured product
                         </label>
                     </div>
 
